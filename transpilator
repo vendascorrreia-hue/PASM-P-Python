@@ -1,0 +1,20 @@
+subs = [
+    ["%", ""], ["$", ""], ["segment", "section"], 
+    [".var", ".data"], [".global", ".text"], 
+    ["dbyte", "db"], ["dword", "dw"], ["point", "$"]
+]
+print("Transpilador PASM ativo. Digite 'EOF' para sair.")
+while True:
+    texto = input("PASM> ")
+    if texto == "EOF": 
+        break
+    for p, n in subs:
+        texto = texto.replace(p, n)
+    if "(" not in texto:
+        texto = texto.replace("*", "")
+        
+    texto = texto.replace("(", "[").replace(")", "]")
+
+
+    with open("saida.asm", "a") as f:
+        f.write(texto + "\n")
